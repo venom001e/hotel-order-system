@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Plan {
+  plan_id       String         @id @default(uuid())
+  name          String         @unique
+  price         Int
+  features      String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  subscription_id String    @id @default(uuid())
+  user            Hotel     @relation(fields: [hotel_id], references: [hotel_id])
+  hotel_id        String    @unique
+  plan            Plan      @relation(fields: [plan_id], references: [plan_id])
+  plan_id         String
+  status          String
+  startDate       DateTime  @default(now())
+  endDate         DateTime?
+}
+
+model Category {
+  category_id String  @id @default(uuid())
+  hotel_id    String
+  name        String
+  description String?
+  image       String?
+  hotel       Hotel   @relation(fields: [hotel_id], references: [hotel_id])
+  items       Item[]
+}
+
+model Hotel {
+  hotel_id         String        @id @default(uuid())
+  name             String
+  description      String?
+  email            String?       @unique
+  phone            String?
+  address          String?
+  images           String?
+  active_time      String?
+  parcel_available Boolean?      @default(true)
+  is_active        Boolean       @default(true)
+  is_verify        Boolean       @default(false)
+  username         String        @unique
+  password         String
+  created_at       DateTime      @default(now())
+  upi_id           String?
+  categories       Category[]
+  items            Item[]
+  orders           Order[]
+  reviews          Review[]
+  Subscription     Subscription?
+}
+
+model Item {
+  item_id     String      @id @default(uuid())
+  category_id String
+  hotel_id    String
+  name        String
+  description String?
+  price       Float
+  available   Boolean     @default(true)
+  img         String?
+  veg         Boolean     @default(true)
+  discount    Float?
+  category    Category    @relation(fields: [category_id], references: [category_id])
+  hotel       Hotel       @relation(fields: [hotel_id], references: [hotel_id])
+  orders      OrderItem[]
+  reviews     Review[]
+}
+
+model Customer {
+  customer_id String   @id @default(uuid())
+  email       String?  @unique
+  phone       String?
+  orders      Order[]
+  reviews     Review[]
+}
+
+model Order {
+  order_id     String        @id @default(uuid())
+  hotel_id     String
+  customer_id  String?
+  table_id     String?
+  total_amount Float
+  payment_mode String
+  status       String       @default("PENDING")
+  created_at   DateTime      @default(now())
+  customer     Customer?     @relation(fields: [customer_id], references: [customer_id])
+  hotel        Hotel         @relation(fields: [hotel_id], references: [hotel_id])
+  items        OrderItem[]
+}
+
+model OrderItem {
+  order_item_id String @id @default(uuid())
+  order_id      String
+  item_id       String
+  quantity      Int
+  price         Float
+  item          Item   @relation(fields: [item_id], references: [item_id])
+  order         Order  @relation(fields: [order_id], references: [order_id])
+}
+
+model Review {
+  review_id   String   @id @default(uuid())
+  hotel_id    String
+  item_id     String?
+  customer_id String
+  rating      Int
+  comment     String?
+  created_at  DateTime @default(now())
+  customer    Customer @relation(fields: [customer_id], references: [customer_id])
+  hotel       Hotel    @relation(fields: [hotel_id], references: [hotel_id])
+  item        Item?    @relation(fields: [item_id], references: [item_id])
+}
