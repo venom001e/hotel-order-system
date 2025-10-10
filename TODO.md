@@ -1,7 +1,8 @@
-# TODO: Create Repository for Hotel Order System
+# Database Migration to PostgreSQL
 
-- [x] Initialize git repository: git init
-- [ ] Add all files to git: git add .
-- [ ] Commit the initial changes: git commit -m "Initial commit for hotel order system"
-- [ ] Authenticate with GitHub: gh auth login
-- [ ] Create and push GitHub repository: gh repo create hotel-order-system --public --source=. --push
+## Steps to Complete
+- [x] Update prisma/schema.prisma: Change provider to "postgresql" and URL to env("DATABASE_URL")
+- [x] Create .env file with the provided DATABASE_URL for Prisma Accelerate
+- [x] Run `npx prisma generate` to regenerate the Prisma client
+- [x] Run `npx prisma db push` to apply the schema to the new database (note: existing SQLite data will not migrate)
+- [x] Test the application to ensure it connects to the new database
