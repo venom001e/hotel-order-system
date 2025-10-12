@@ -112,4 +112,6 @@ const SelectItem = ({
   )
 }
 
-export { Select, SelectItem }
+const SelectValue = () => null
+
+export { Select, SelectItem, SelectTrigger, SelectContent, SelectValue }

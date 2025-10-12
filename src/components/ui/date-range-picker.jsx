@@ -49,4 +49,6 @@ const DateRangePicker = ({ className, date, setDate, ...props }) => {
   )
 }
 
-export { DateRangePicker }
+const DatePickerWithRange = DateRangePicker
+
+export { DateRangePicker, DatePickerWithRange }
