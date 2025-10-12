@@ -1,8 +1,30 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/hook/useAuth";
 import { AppSidebar, DashboardHeader, BottomNav } from "@/components/layout"
 import { CartProvider } from "@/hook/useCart"
 import { OrderProvider } from "@/hook/useOrder"
 
 export default function AdminLayout({ children }) {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading) {
+    return <div>Loading...</div>; // Or a proper loading component
+  }
+
+  if (!user) {
+    return null; // Prevent rendering while redirecting
+  }
+
   return (
     <CartProvider>
       <OrderProvider>

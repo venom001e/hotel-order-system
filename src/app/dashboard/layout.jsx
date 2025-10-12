@@ -1,7 +1,29 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/hook/useAuth";
 import { DashboardSidebar, DashboardBottomNav, DashboardHeader } from "@/components/layout"
 import { OrderProvider } from "@/hook/useOrder"
 
 export default function DashboardLayout({ children }) {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading) {
+    return <div>Loading...</div>; // Or a proper loading component
+  }
+
+  if (!user) {
+    return null; // Prevent rendering while redirecting
+  }
+
   return (
     <OrderProvider>
       <div className="flex flex-col min-h-screen bg-background">
