@@ -3,12 +3,12 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 model Plan {
-  plan_id       String         @id @default(uuid())
+  plan_id       String         @id @default(cuid())
   name          String         @unique
   price         Int
   features      String?
@@ -18,7 +18,7 @@ model Plan {
 }
 
 model Subscription {
-  subscription_id String    @id @default(uuid())
+  subscription_id String    @id @default(cuid())
   user            Hotel     @relation(fields: [hotel_id], references: [hotel_id])
   hotel_id        String    @unique
   plan            Plan      @relation(fields: [plan_id], references: [plan_id])
@@ -29,7 +29,7 @@ model Subscription {
 }
 
 model Category {
-  category_id String  @id @default(uuid())
+  category_id String  @id @default(cuid())
   hotel_id    String
   name        String
   description String?
@@ -39,7 +39,7 @@ model Category {
 }
 
 model Hotel {
-  hotel_id         String        @id @default(uuid())
+  hotel_id         String        @id @default(cuid())
   name             String
   description      String?
   email            String?       @unique
@@ -62,7 +62,7 @@ model Hotel {
 }
 
 model Item {
-  item_id     String      @id @default(uuid())
+  item_id     String      @id @default(cuid())
   category_id String
   hotel_id    String
   name        String
@@ -79,7 +79,7 @@ model Item {
 }
 
 model Customer {
-  customer_id String   @id @default(uuid())
+  customer_id String   @id @default(cuid())
   email       String?  @unique
   phone       String?
   orders      Order[]
@@ -87,7 +87,7 @@ model Customer {
 }
 
 model Order {
-  order_id     String        @id @default(uuid())
+  order_id     String        @id @default(cuid())
   hotel_id     String
   customer_id  String?
   table_id     String?
@@ -101,7 +101,7 @@ model Order {
 }
 
 model OrderItem {
-  order_item_id String @id @default(uuid())
+  order_item_id String @id @default(cuid())
   order_id      String
   item_id       String
   quantity      Int
@@ -111,7 +111,7 @@ model OrderItem {
 }
 
 model Review {
-  review_id   String   @id @default(uuid())
+  review_id   String   @id @default(cuid())
   hotel_id    String
   item_id     String?
   customer_id String

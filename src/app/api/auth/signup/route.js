@@ -76,8 +76,8 @@ export async function GET(req) {
     const userId = decoded.userId;
 
     const user = await prisma.hotel.findUnique({
-      where: { id: userId },
-      select: { id: true, name: true, email: true }, // Select specific fields
+      where: { hotel_id: userId },
+      select: { hotel_id: true, name: true, email: true }, // Select specific fields
     });
 
     if (!user) {
